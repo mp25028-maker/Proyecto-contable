@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reportes Financieros | Tigo ERP</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h2>TIGO ERP</h2>
+        <span>Sistema Contable</span>
+
+    </div>
+
+    <ul>
+
+        <li onclick="location.href='index.html'">
+            <i class="fas fa-chart-line"></i>
+            Dashboard
+        </li>
+
+        <li onclick="location.href='catalogo.html'">
+            <i class="fas fa-book"></i>
+            Catálogo de Cuentas
+        </li>
+
+        <li onclick="location.href='diario.html'">
+            <i class="fas fa-file-invoice"></i>
+            Libro Diario
+        </li>
+
+        <li onclick="location.href='mayor.html'">
+            <i class="fas fa-calculator"></i>
+            Libro Mayor
+        </li>
+
+        <li onclick="location.href='compras.html'">
+            <i class="fas fa-cart-shopping"></i>
+            Libro Compras
+        </li>
+
+        <li onclick="location.href='ventas.html'">
+            <i class="fas fa-cash-register"></i>
+            Libro Ventas
+        </li>
+
+        <li class="active">
+            <i class="fas fa-chart-pie"></i>
+            Reportes
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+<header>
+
+    <div>
+
+        <h1>Reportes Financieros</h1>
+
+        <p>
+            Información consolidada para la toma de decisiones
+        </p>
+
+    </div>
+
+</header>
+
+<section class="cards">
+
+    <div class="card">
+
+        <div>
+
+            <h3>$125,000</h3>
+            <p>Total Ventas</p>
+
+        </div>
+
+        <i class="fas fa-arrow-trend-up"></i>
+
+    </div>
+
+    <div class="card">
+
+        <div>
+
+            <h3>$72,500</h3>
+            <p>Total Compras</p>
+
+        </div>
+
+        <i class="fas fa-cart-shopping"></i>
+
+    </div>
+
+    <div class="card">
+
+        <div>
+
+            <h3>$52,500</h3>
+            <p>Utilidad Bruta</p>
+
+        </div>
+
+        <i class="fas fa-chart-line"></i>
+
+    </div>
+
+    <div class="card">
+
+        <div>
+
+            <h3>42%</h3>
+            <p>Margen de Ganancia</p>
+
+        </div>
+
+        <i class="fas fa-percent"></i>
+
+    </div>
+
+</section>
+
+<section class="table-container">
+
+    <div class="table-header">
+
+        <h2>Estado de Resultados</h2>
+
+        <button onclick="window.print()">
+
+            Imprimir Reporte
+
+        </button>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Concepto</th>
+                <th>Monto</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+
+                <td>Ingresos por Ventas</td>
+                <td>$125,000.00</td>
+
+            </tr>
+
+            <tr>
+
+                <td>(-) Compras</td>
+                <td>$72,500.00</td>
+
+            </tr>
+
+            <tr>
+
+                <td>(-) Gastos Operativos</td>
+                <td>$15,000.00</td>
+
+            </tr>
+
+            <tr>
+
+                <td><strong>Utilidad Neta</strong></td>
+
+                <td>
+                    <strong>$37,500.00</strong>
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<section class="bottom-panels">
+
+    <div class="panel">
+
+        <h3>Indicadores Financieros</h3>
+
+        <p>Liquidez Corriente: 2.5</p>
+        <p>Margen Neto: 30%</p>
+        <p>Rentabilidad: 18%</p>
+        <p>Rotación de Activos: 1.2</p>
+
+    </div>
+
+    <div class="panel">
+
+        <h3>Resumen General</h3>
+
+        <p>Empresa: Tigo El Salvador</p>
+        <p>Período: Junio 2026</p>
+        <p>Reportes Generados: 12</p>
+        <p>Estado Financiero: Estable</p>
+
+    </div>
+
+</section>
+
+<section class="table-container">
+
+    <div class="table-header">
+
+        <h2>Resumen Ejecutivo</h2>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Área</th>
+                <th>Resultado</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+
+                <td>Ventas</td>
+                <td>Incremento del 15%</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Compras</td>
+                <td>Reducción del 8%</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Utilidad</td>
+                <td>Crecimiento del 12%</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Liquidez</td>
+                <td>Nivel Óptimo</td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 Sistema Contable Tigo ERP |
+        Proyecto Académico de Contabilidad Computarizada
+    </p>
+
+</footer>
+
+</div>
+
+</body>
+
+</html>

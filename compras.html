@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Libro de Compras | Tigo ERP</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>TIGO ERP</h2>
+        <span>Sistema Contable</span>
+    </div>
+
+    <ul>
+
+        <li onclick="location.href='index.html'">
+            <i class="fas fa-chart-line"></i>
+            Dashboard
+        </li>
+
+        <li onclick="location.href='catalogo.html'">
+            <i class="fas fa-book"></i>
+            Catálogo de Cuentas
+        </li>
+
+        <li onclick="location.href='diario.html'">
+            <i class="fas fa-file-invoice"></i>
+            Libro Diario
+        </li>
+
+        <li onclick="location.href='mayor.html'">
+            <i class="fas fa-calculator"></i>
+            Libro Mayor
+        </li>
+
+        <li class="active">
+            <i class="fas fa-cart-shopping"></i>
+            Libro Compras
+        </li>
+
+        <li onclick="location.href='ventas.html'">
+            <i class="fas fa-cash-register"></i>
+            Libro Ventas
+        </li>
+
+        <li onclick="location.href='reportes.html'">
+            <i class="fas fa-chart-pie"></i>
+            Reportes
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+<header>
+
+    <div>
+
+        <h1>Libro de Compras</h1>
+
+        <p>
+            Registro de compras e IVA crédito fiscal
+        </p>
+
+    </div>
+
+</header>
+
+<section class="table-container">
+
+    <div class="table-header">
+
+        <h2>Nueva Compra</h2>
+
+    </div>
+
+    <div class="form-grid">
+
+        <div>
+            <label>Fecha</label>
+            <input type="date" id="fecha">
+        </div>
+
+        <div>
+            <label>NRC</label>
+            <input type="text" id="nrc">
+        </div>
+
+        <div>
+            <label>Proveedor</label>
+            <input type="text" id="proveedor">
+        </div>
+
+        <div>
+            <label>No. Factura</label>
+            <input type="text" id="factura">
+        </div>
+
+        <div>
+            <label>Monto Gravado ($)</label>
+            <input type="number" id="monto" onkeyup="calcularIVA()">
+        </div>
+
+        <div>
+            <label>IVA 13%</label>
+            <input type="text" id="iva" readonly>
+        </div>
+
+        <div>
+            <label>Total</label>
+            <input type="text" id="total" readonly>
+        </div>
+
+    </div>
+
+    <button onclick="guardarCompra()">
+
+        Registrar Compra
+
+    </button>
+
+</section>
+
+<section class="table-container">
+
+    <div class="table-header">
+
+        <h2>Compras Registradas</h2>
+
+    </div>
+
+    <table id="tablaCompras">
+
+        <thead>
+
+            <tr>
+
+                <th>Fecha</th>
+                <th>NRC</th>
+                <th>Proveedor</th>
+                <th>Factura</th>
+                <th>Gravado</th>
+                <th>IVA</th>
+                <th>Total</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<section class="bottom-panels">
+
+    <div class="panel">
+
+        <h3>Total Compras</h3>
+
+        <h2 id="totalCompras">$0.00</h2>
+
+    </div>
+
+    <div class="panel">
+
+        <h3>Total IVA Crédito Fiscal</h3>
+
+        <h2 id="totalIVA">$0.00</h2>
+
+    </div>
+
+</section>
+
+</div>
+
+<script>
+
+let acumuladoCompras = 0;
+let acumuladoIVA = 0;
+
+function calcularIVA(){
+
+    let monto =
+    parseFloat(
+    document.getElementById("monto").value || 0);
+
+    let iva = monto * 0.13;
+
+    let total = monto + iva;
+
+    document.getElementById("iva").value =
+    iva.toFixed(2);
+
+    document.getElementById("total").value =
+    total.toFixed(2);
+
+}
+
+function guardarCompra(){
+
+    let fecha =
+    document.getElementById("fecha").value;
+
+    let nrc =
+    document.getElementById("nrc").value;
+
+    let proveedor =
+    document.getElementById("proveedor").value;
+
+    let factura =
+    document.getElementById("factura").value;
+
+    let monto =
+    parseFloat(
+    document.getElementById("monto").value || 0);
+
+    let iva =
+    parseFloat(
+    document.getElementById("iva").value || 0);
+
+    let total =
+    parseFloat(
+    document.getElementById("total").value || 0);
+
+    if(
+        fecha==="" ||
+        nrc==="" ||
+        proveedor==="" ||
+        factura===""){
+
+        alert(
+            "Complete todos los campos."
+        );
+
+        return;
+    }
+
+    let tabla =
+    document
+    .getElementById("tablaCompras")
+    .getElementsByTagName("tbody")[0];
+
+    let fila =
+    tabla.insertRow();
+
+    fila.insertCell(0).innerHTML = fecha;
+    fila.insertCell(1).innerHTML = nrc;
+    fila.insertCell(2).innerHTML = proveedor;
+    fila.insertCell(3).innerHTML = factura;
+    fila.insertCell(4).innerHTML = "$"+monto.toFixed(2);
+    fila.insertCell(5).innerHTML = "$"+iva.toFixed(2);
+    fila.insertCell(6).innerHTML = "$"+total.toFixed(2);
+
+    acumuladoCompras += total;
+    acumuladoIVA += iva;
+
+    document.getElementById("totalCompras").innerHTML =
+    "$" + acumuladoCompras.toFixed(2);
+
+    document.getElementById("totalIVA").innerHTML =
+    "$" + acumuladoIVA.toFixed(2);
+
+    document.getElementById("fecha").value = "";
+    document.getElementById("nrc").value = "";
+    document.getElementById("proveedor").value = "";
+    document.getElementById("factura").value = "";
+    document.getElementById("monto").value = "";
+    document.getElementById("iva").value = "";
+    document.getElementById("total").value = "";
+
+    alert(
+        "Compra registrada correctamente."
+    );
+
+}
+
+</script>
+
+</body>
+
+</html>

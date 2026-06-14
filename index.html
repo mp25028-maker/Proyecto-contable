@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Contable Tigo ERP</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+            <h2>TIGO ERP</h2>
+            <span>Sistema Contable</span>
+
+        </div>
+
+        <ul>
+
+            <li class="active">
+                <i class="fas fa-chart-line"></i>
+                Dashboard
+            </li>
+
+            <li onclick="location.href='catalogo.html'">
+                <i class="fas fa-book"></i>
+                Catálogo de Cuentas
+            </li>
+
+            <li onclick="location.href='diario.html'">
+                <i class="fas fa-file-invoice"></i>
+                Libro Diario
+            </li>
+
+            <li onclick="location.href='mayor.html'">
+                <i class="fas fa-calculator"></i>
+                Libro Mayor
+            </li>
+
+            <li onclick="location.href='compras.html'">
+                <i class="fas fa-cart-shopping"></i>
+                Libro Compras
+            </li>
+
+            <li onclick="location.href='ventas.html'">
+                <i class="fas fa-cash-register"></i>
+                Libro Ventas
+            </li>
+
+            <li onclick="location.href='reportes.html'">
+                <i class="fas fa-chart-pie"></i>
+                Reportes
+            </li>
+
+            <li>
+                <i class="fas fa-users"></i>
+                Usuarios
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- CONTENIDO -->
+
+    <div class="main-content">
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div>
+
+                <h1>Sistema Contable Tigo El Salvador</h1>
+                <p>Control financiero y gestión contable empresarial</p>
+
+            </div>
+
+            <div class="user-info">
+
+                <i class="fas fa-user-circle"></i>
+
+                <div>
+                    <h4>Contador General</h4>
+                    <small>Administrador</small>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ESTADISTICAS -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <div>
+                    <h3>$125,000</h3>
+                    <p>Ventas del Mes</p>
+                </div>
+
+                <i class="fas fa-dollar-sign"></i>
+
+            </div>
+
+            <div class="card">
+
+                <div>
+                    <h3>$72,500</h3>
+                    <p>Compras del Mes</p>
+                </div>
+
+                <i class="fas fa-cart-shopping"></i>
+
+            </div>
+
+            <div class="card">
+
+                <div>
+                    <h3>$52,500</h3>
+                    <p>Utilidad Actual</p>
+                </div>
+
+                <i class="fas fa-chart-line"></i>
+
+            </div>
+
+            <div class="card">
+
+                <div>
+                    <h3>145</h3>
+                    <p>Transacciones</p>
+                </div>
+
+                <i class="fas fa-file-invoice"></i>
+
+            </div>
+
+        </section>
+
+        <!-- TABLA -->
+
+        <section class="table-container">
+
+            <div class="table-header">
+
+                <h2>Últimos Movimientos Contables</h2>
+
+                <button>
+                    Ver Todo
+                </button>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Fecha</th>
+                        <th>Cuenta</th>
+                        <th>Debe</th>
+                        <th>Haber</th>
+                        <th>Estado</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>10/06/2026</td>
+                        <td>Ingresos por Servicios</td>
+                        <td>$0.00</td>
+                        <td>$2,500.00</td>
+
+                        <td>
+                            <span class="status success">
+                                Registrado
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>11/06/2026</td>
+                        <td>Compra Equipos</td>
+                        <td>$1,200.00</td>
+                        <td>$0.00</td>
+
+                        <td>
+                            <span class="status success">
+                                Registrado
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>12/06/2026</td>
+                        <td>Pago Servicios</td>
+                        <td>$800.00</td>
+                        <td>$0.00</td>
+
+                        <td>
+                            <span class="status pending">
+                                Pendiente
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>13/06/2026</td>
+                        <td>Venta Internet Hogar</td>
+                        <td>$0.00</td>
+                        <td>$5,000.00</td>
+
+                        <td>
+                            <span class="status success">
+                                Registrado
+                            </span>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- RESUMEN -->
+
+        <section class="bottom-panels">
+
+            <div class="panel">
+
+                <h3>Resumen Financiero</h3>
+
+                <p>
+                    Activos Totales:
+                    <strong>$450,000</strong>
+                </p>
+
+                <p>
+                    Pasivos Totales:
+                    <strong>$120,000</strong>
+                </p>
+
+                <p>
+                    Patrimonio:
+                    <strong>$330,000</strong>
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>Información del Sistema</h3>
+
+                <p>Empresa: Tigo El Salvador</p>
+                <p>Versión: 1.0 ERP</p>
+                <p>Estado: Operativo</p>
+                <p>Usuarios Activos: 5</p>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                © 2026 Sistema Contable Tigo ERP |
+                Universidad de El Salvador
+            </p>
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
